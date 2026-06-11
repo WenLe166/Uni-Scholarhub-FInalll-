@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Search as SearchIcon, Filter, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { getMaterials } from '../data/mockData';
+import { getMaterials } from '../api';
 
 export default function Search() {
   const [universityQuery, setUniversityQuery] = useState('');
@@ -11,11 +11,12 @@ export default function Search() {
   
   const [materials, setMaterials] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [facultyFilter, setFacultyFilter] = useState('');
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
 
   useEffect(() => {
-    setMaterials(getMaterials());
+    getMaterials().then(data => setMaterials(data || []));
   }, []);
 
   // Hipo Universities API Integration
@@ -43,15 +44,28 @@ export default function Search() {
   }, [universityQuery]);
 
   const filteredMaterials = materials.filter(m => {
-    const matchesSearch = m.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          m.subject.toLowerCase().includes(searchQuery.toLowerCase());
+    const searchLower = searchQuery.toLowerCase();
+    const matchesSearch = (m.title || '').toLowerCase().includes(searchLower) || 
+                          (m.subject || '').toLowerCase().includes(searchLower) ||
+                          (m.description || '').toLowerCase().includes(searchLower) ||
+                          (m.author || '').toLowerCase().includes(searchLower) ||
+                          (m.file_name || '').toLowerCase().includes(searchLower);
     
-    const price = Number(m.price);
+    // Faculty filter
+    let matchesFaculty = true;
+    if (facultyFilter === 'cs') matchesFaculty = (m.subject || '').toLowerCase().includes('comp') || (m.subject || '').toLowerCase().includes('cs') || (m.subject || '').toLowerCase().includes('prog') || (m.subject || '').toLowerCase().includes('algo');
+    else if (facultyFilter === 'eng') matchesFaculty = (m.subject || '').toLowerCase().includes('eng');
+    else if (facultyFilter === 'med') matchesFaculty = (m.subject || '').toLowerCase().includes('med');
+    
+    // University filter
+    const matchesUni = universityQuery === '' || (m.university || '').toLowerCase().includes(universityQuery.toLowerCase());
+
+    const price = Number(m.price) || 0;
     const min = minPrice === '' ? 0 : Number(minPrice);
     const max = maxPrice === '' ? Infinity : Number(maxPrice);
     const matchesPrice = price >= min && price <= max;
 
-    return matchesSearch && matchesPrice;
+    return matchesSearch && matchesFaculty && matchesPrice && matchesUni;
   });
 
   return (
@@ -132,7 +146,7 @@ export default function Search() {
 
           <div className="form-group">
             <label className="form-label">Faculty / Major</label>
-            <select className="form-input">
+            <select className="form-input" value={facultyFilter} onChange={(e) => setFacultyFilter(e.target.value)}>
               <option value="">All Faculties</option>
               <option value="cs">Computer Science</option>
               <option value="eng">Engineering</option>
@@ -195,7 +209,13 @@ export default function Search() {
             ) : (
               filteredMaterials.map(item => (
                 <div key={item.id} className="card" style={{ display: 'flex', gap: 'var(--spacing-6)', padding: 'var(--spacing-4)' }}>
-                  <div style={{ width: '100px', height: '120px', backgroundColor: 'var(--color-border)', borderRadius: 'var(--border-radius)', flexShrink: 0 }}></div>
+                  {item.cover_image_url ? (
+                    <img src={item.cover_image_url} alt={item.title} style={{ width: '100px', height: '130px', objectFit: 'cover', borderRadius: 'var(--border-radius)', flexShrink: 0 }} />
+                  ) : (
+                    <div style={{ width: '100px', height: '130px', backgroundColor: 'var(--color-border)', borderRadius: 'var(--border-radius)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <span style={{ color: 'var(--color-text-muted)', fontSize: 'var(--font-xs)' }}>No Cover</span>
+                    </div>
+                  )}
                   <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
                       <h3 style={{ fontSize: 'var(--font-lg)', marginBottom: 'var(--spacing-1)' }}><Link to={`/product/${item.id}`}>{item.title}</Link></h3>
