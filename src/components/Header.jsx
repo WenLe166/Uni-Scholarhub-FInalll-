@@ -118,7 +118,8 @@ export default function Header() {
           <Link to="/lounge" className={`nav-link ${isActive('/lounge') ? 'active' : ''}`}>Lounge</Link>
         </nav>
 
-        <div className="header-actions desktop-actions">
+        <div className="header-actions">
+          {/* Cart is always visible */}
           <Link to="/cart" className="icon-btn" aria-label="Shopping Cart" style={{ position: 'relative' }}>
             <ShoppingCart size={20} />
             {cartCount > 0 && (
@@ -142,27 +143,31 @@ export default function Header() {
               </span>
             )}
           </Link>
-          {user ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-              <Link to="/account" style={{ fontSize: 'var(--font-sm)', fontWeight: '600', color: 'var(--color-text)', display: 'flex', alignItems: 'center', gap: '4px', textDecoration: 'none' }}>
-                <User size={14} /> {user.name}
-              </Link>
-              <button 
-                className="btn btn-outline" 
-                onClick={async () => { await supabase.auth.signOut(); localStorage.removeItem('ecoscholar_user'); setUser(null); navigate('/auth'); }}
-              >
-                Sign Out
-              </button>
-            </div>
-          ) : (
-            <Link to="/auth" className="btn btn-outline">Sign In</Link>
-          )}
-        </div>
+          
+          {/* Desktop Actions */}
+          <div className="desktop-actions">
+            {user ? (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
+                <Link to="/account" style={{ fontSize: 'var(--font-sm)', fontWeight: '600', color: 'var(--color-text)', display: 'flex', alignItems: 'center', gap: '4px', textDecoration: 'none' }}>
+                  <User size={14} /> <span className="hide-on-mobile">{user.name}</span>
+                </Link>
+                <button 
+                  className="btn btn-outline hide-on-mobile" 
+                  onClick={async () => { await supabase.auth.signOut(); localStorage.removeItem('ecoscholar_user'); setUser(null); navigate('/auth'); }}
+                >
+                  Sign Out
+                </button>
+              </div>
+            ) : (
+              <Link to="/auth" className="btn btn-outline hide-on-mobile">Sign In</Link>
+            )}
+          </div>
 
-        {/* Mobile Toggle */}
-        <button className="mobile-toggle icon-btn" onClick={toggleMenu} aria-label="Toggle Navigation">
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+          {/* Mobile Toggle */}
+          <button className="mobile-toggle icon-btn" onClick={toggleMenu} aria-label="Toggle Navigation">
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Sidebar */}

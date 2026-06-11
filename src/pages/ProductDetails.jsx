@@ -72,7 +72,7 @@ export default function ProductDetails() {
 
   return (
     <div className="container" style={{ padding: 'var(--spacing-10) var(--spacing-4)' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--spacing-10)' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 'var(--spacing-10)' }}>
         
         {/* Document Preview Snippet or Cover Image */}
         <div style={{ position: 'relative', width: '100%', height: '500px' }}>

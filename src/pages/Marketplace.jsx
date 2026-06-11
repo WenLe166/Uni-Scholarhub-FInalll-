@@ -24,7 +24,7 @@ export default function Marketplace() {
           <h2 style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)', color: 'var(--color-success)' }}>
             <TrendingUpIcon /> Free Academic Resources
           </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 'var(--spacing-6)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: 'var(--spacing-6)' }}>
             {freeMaterials.map(item => (
               <Link to={`/product/${item.id}`} key={item.id} className="card" style={{ display: 'flex', textDecoration: 'none', color: 'inherit' }}>
                 {item.cover_image_url ? (

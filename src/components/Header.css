@@ -142,4 +142,13 @@
   .mobile-sidebar {
     display: none;
   }
+  .hide-on-mobile {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 767px) {
+  .hide-on-mobile {
+    display: none !important;
+  }
 }

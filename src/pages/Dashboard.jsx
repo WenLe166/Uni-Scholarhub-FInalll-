@@ -24,7 +24,7 @@ export default function Dashboard() {
         <p style={{ fontSize: 'var(--font-xl)', color: 'var(--color-text-muted)' }}>What would you like to do today?</p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--spacing-8)', maxWidth: '900px', margin: '0 auto', width: '100%' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 'var(--spacing-8)', maxWidth: '900px', margin: '0 auto', width: '100%' }}>
         
         {/* Access Resources Path */}
         <Link to="/marketplace" className="card" style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: 'var(--spacing-10) var(--spacing-6)' }}>

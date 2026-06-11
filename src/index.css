@@ -82,6 +82,12 @@ body {
   flex-direction: column;
   /* CLEAN GRADIENT BACKGROUND - NO DISTRACTING IMAGES */
   background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 #root {
