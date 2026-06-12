@@ -35,7 +35,7 @@ export default function CreatorStudio() {
 
   const stats = {
     totalSales: myListings.reduce((sum, item) => sum + (item.downloads || 0), 0),
-    earnings: myListings.reduce((sum, item) => sum + ((Number(item.price) || 0) * (item.downloads || 0) * 0.9), 0),
+    earnings: myListings.reduce((sum, item) => sum + ((Number(item.price) || 0) * (item.downloads || 0)), 0),
     activeListings: myListings.length
   };
 

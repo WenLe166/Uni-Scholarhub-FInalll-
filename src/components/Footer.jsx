@@ -49,7 +49,8 @@ export default function Footer() {
         color: 'var(--color-text-muted)',
         fontSize: 'var(--font-sm)'
       }}>
-        <p>&copy; {new Date().getFullYear()} Uni-Scholarhub Marketplace. SDG 9 Initiative.</p>
+        <p style={{ marginBottom: 'var(--spacing-2)' }}>&copy; {new Date().getFullYear()} Uni-Scholarhub Marketplace. SDG 9 Initiative.</p>
+        <p style={{ fontSize: '0.9em', opacity: 0.8 }}>This platform is intended strictly for educational purposes.</p>
       </div>
     </footer>
   );

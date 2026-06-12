@@ -61,11 +61,15 @@ export default function ProductDetails() {
       return;
     }
     const cart = JSON.parse(localStorage.getItem('ecoscholar_cart') || '[]');
-    if (!cart.find(item => item.id === product.id)) {
-      cart.push(product);
-      localStorage.setItem('ecoscholar_cart', JSON.stringify(cart));
-      window.dispatchEvent(new Event('cart_updated'));
+    const existingItem = cart.find(item => item.id === product.id);
+    if (existingItem) {
+      existingItem.quantity = (existingItem.quantity || 1) + 1;
+    } else {
+      cart.push({ ...product, quantity: 1 });
     }
+    localStorage.setItem('ecoscholar_cart', JSON.stringify(cart));
+    window.dispatchEvent(new Event('cart_updated'));
+    
     setAdded(true);
     setTimeout(() => setAdded(false), 3000);
   };

@@ -272,3 +272,22 @@ export async function submitReview(productId, userId, rating, comment) {
 
   return result.data[0];
 }
+
+// Record a sale to update downloads and earnings
+export async function recordSale(materialId, quantity) {
+  const { data: material, error: fetchError } = await supabase
+    .from('materials')
+    .select('downloads')
+    .eq('id', materialId)
+    .single();
+
+  if (fetchError) throw fetchError;
+
+  const newDownloads = (material.downloads || 0) + quantity;
+  const { error: updateError } = await supabase
+    .from('materials')
+    .update({ downloads: newDownloads })
+    .eq('id', materialId);
+
+  if (updateError) throw updateError;
+}

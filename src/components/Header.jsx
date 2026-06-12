@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, ShoppingCart, User, Search } from 'lucide-react';
+import { Menu, X, ShoppingCart, User, Search, Sun, Moon } from 'lucide-react';
 import { supabase } from '../supabaseClient';
 import './Header.css';
 import logo from '../assets/logo.png';
@@ -9,14 +9,32 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [user, setUser] = useState(null);
   const [cartCount, setCartCount] = useState(0);
+  const [theme, setTheme] = useState(localStorage.getItem('ecoscholar_theme') || 'light');
   const location = useLocation();
   const navigate = useNavigate();
+
+  React.useEffect(() => {
+    // Clean up stuck class from previous bug
+    document.documentElement.classList.remove('dark-theme');
+    
+    if (theme === 'dark') {
+      document.body.classList.add('dark-theme');
+    } else {
+      document.body.classList.remove('dark-theme');
+    }
+    localStorage.setItem('ecoscholar_theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  };
 
   React.useEffect(() => {
     const updateCartCount = () => {
       try {
         const cart = JSON.parse(localStorage.getItem('ecoscholar_cart') || '[]');
-        setCartCount(cart.length);
+        const count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+        setCartCount(count);
       } catch (e) {
         setCartCount(0);
       }
@@ -119,6 +137,40 @@ export default function Header() {
         </nav>
 
         <div className="header-actions">
+          {/* Theme Toggle Slide Switch */}
+          <div 
+            onClick={toggleTheme}
+            style={{
+              width: '52px', 
+              height: '28px', 
+              borderRadius: '14px',
+              backgroundColor: theme === 'dark' ? 'var(--color-primary)' : '#e2e8f0',
+              position: 'relative', 
+              cursor: 'pointer', 
+              display: 'flex', 
+              alignItems: 'center',
+              transition: 'background-color 0.3s',
+              marginRight: 'var(--spacing-4)'
+            }}
+            aria-label="Toggle Theme"
+          >
+            <div style={{
+              width: '22px', 
+              height: '22px', 
+              borderRadius: '50%', 
+              backgroundColor: 'white',
+              position: 'absolute', 
+              left: theme === 'dark' ? '27px' : '3px',
+              transition: 'left 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center',
+              boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
+            }}>
+              {theme === 'dark' ? <Moon size={14} color="var(--color-primary)" /> : <Sun size={14} color="#f59e0b" />}
+            </div>
+          </div>
+
           {/* Cart is always visible */}
           <Link to="/cart" className="icon-btn" aria-label="Shopping Cart" style={{ position: 'relative' }}>
             <ShoppingCart size={20} />

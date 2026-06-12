@@ -16,8 +16,8 @@ export default function Checkout() {
     setCartItems(storedCart);
   }, [navigate]);
 
-  const subTotal = cartItems.reduce((sum, item) => sum + item.price, 0);
-  const platformFee = subTotal * 0.05; // Reduced to 5%
+  const subTotal = cartItems.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+  const platformFee = 1.00; // Fixed Flat Fee
   const total = subTotal + platformFee;
 
   const handleCheckout = (e) => {
@@ -46,7 +46,7 @@ export default function Checkout() {
             <span>RM {subTotal.toFixed(2)}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 'var(--spacing-4)', paddingBottom: 'var(--spacing-4)', borderBottom: '1px solid var(--color-border)' }}>
-            <span style={{ color: 'var(--color-text-muted)' }}>Platform Fee (5%)</span>
+            <span style={{ color: 'var(--color-text-muted)' }}>Platform Fee</span>
             <span>RM {platformFee.toFixed(2)}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -154,7 +154,7 @@ export default function Checkout() {
         </button>
 
         <p style={{ textAlign: 'center', fontSize: 'var(--font-xs)', color: 'var(--color-text-muted)', marginTop: 'var(--spacing-4)' }}>
-          By continuing, you agree to our Terms of Service. Uni-Scholarhub retains a 5% platform fee.
+          By continuing, you agree to our Terms of Service. Uni-Scholarhub retains an RM 1.00 platform fee.
         </p>
       </form>
     </div>

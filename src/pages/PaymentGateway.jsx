@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { ShieldCheck, Lock, Smartphone, Building, RefreshCw, CheckCircle } from 'lucide-react';
+import { recordSale } from '../api';
 
 export default function PaymentGateway() {
   const [searchParams] = useSearchParams();
@@ -21,9 +22,15 @@ export default function PaymentGateway() {
     const existingIds = existingLibrary.map(item => item.id);
     const newItems = cartItems.filter(item => !existingIds.includes(item.id));
     
+    // Record sales in the database so creators get earnings
+    cartItems.forEach(item => {
+      recordSale(item.id, item.quantity || 1).catch(err => console.error("Failed to record sale:", err));
+    });
+
     const newLibrary = [...existingLibrary, ...newItems];
     localStorage.setItem('ecoscholar_library', JSON.stringify(newLibrary));
     localStorage.removeItem('ecoscholar_cart');
+    window.dispatchEvent(new Event('cart_updated'));
 
     setTimeout(() => {
       navigate('/library');
